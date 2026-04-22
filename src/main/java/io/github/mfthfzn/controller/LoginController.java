@@ -76,7 +76,6 @@ public class LoginController extends BaseController {
 
       addCookie(resp, "access_token", loginResponse.getAccessToken(), 60 * 60);
       addCookie(resp, "refresh_token", loginResponse.getRefreshToken(), 60 * 60 * 24 * 7);
-      addCookie(resp, "email", loginRequest.getEmail(), 60 * 60 * 24 * 7);
 
       UserResponse userResponse = new UserResponse();
       userResponse.setRole(loginResponse.getUser().getRole().toString());
