@@ -30,7 +30,7 @@ public class TokenServiceImpl implements TokenService {
   private static final String CLAIM_NAME = "name";
   private static final String CLAIM_STORE_NAME = "store_name";
 
-  private static final long ACCESS_TOKEN_EXPIRY_MINUTES = 60;
+  private static final long ACCESS_TOKEN_EXPIRY_MINUTES = 5;
   private static final long REFRESH_TOKEN_EXPIRY_DAYS = 7;
 
   public TokenServiceImpl(RefreshTokenRepository tokenRepository) {

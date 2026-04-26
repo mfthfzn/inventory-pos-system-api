@@ -73,8 +73,12 @@ public class ResetPasswordController extends BaseController{
               "message", tokenRequiredException.getMessage(),
               "internal_error_code", InternalErrorCode.TOKEN_MISSING
       ));
-    }  catch (ResetPasswordTokenExpiredException resetPasswordTokenExpiredException) {
-
+    } catch (ResetPasswordTokenNotFoundException resetPasswordTokenNotFoundException) {
+      sendError(resp, HttpServletResponse.SC_UNAUTHORIZED, "Failed to reset password", Map.of(
+              "message", resetPasswordTokenNotFoundException.getMessage(),
+              "internal_error_code", InternalErrorCode.TOKEN_INVALID
+      ));
+    } catch (ResetPasswordTokenExpiredException resetPasswordTokenExpiredException) {
       sendError(resp, HttpServletResponse.SC_UNAUTHORIZED, "Failed to reset password", Map.of(
               "message", resetPasswordTokenExpiredException.getMessage(),
               "internal_error_code", InternalErrorCode.RESET_PASSWORD_EXPIRED
