@@ -11,7 +11,6 @@
         <!-- Entity Classes -->
         <class>io.github.mfthfzn.entity.Brand</class>
         <class>io.github.mfthfzn.entity.Color</class>
-        <class>io.github.mfthfzn.entity.Color</class>
         <class>io.github.mfthfzn.entity.Product</class>
         <class>io.github.mfthfzn.entity.ProductTarget</class>
         <class>io.github.mfthfzn.entity.ProductVariant</class>
@@ -29,6 +28,14 @@
             <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/manajemen_inventaris"/>
             <property name="jakarta.persistence.jdbc.user" value="root"/>
             <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <property name="hibernate.connection.provider_class" value="org.hibernate.hikaricp.internal.HikariCPConnectionProvider"/>
+
+            <property name="hibernate.hikari.maximumPoolSize" value="10"/>
+            <property name="hibernate.hikari.minimumIdle" value="5"/>
+            <property name="hibernate.hikari.idleTimeout" value="30000"/>
+            <property name="hibernate.hikari.connectionTimeout" value="20000"/>
+
             <property name="hibernate.show_sql" value="true"/>
             <property name="hibernate.format_sql" value="true"/>
         </properties>
