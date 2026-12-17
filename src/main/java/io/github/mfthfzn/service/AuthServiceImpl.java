@@ -57,7 +57,7 @@ public class AuthServiceImpl implements AuthService {
 
     ForgotPasswordResponse forgotPasswordResponse = new ForgotPasswordResponse();
     forgotPasswordResponse.setUser(user);
-    forgotPasswordResponse.setLinkResetPassword("http://127.0.0.1:5500/users/reset-password/?token=" + token);
+    forgotPasswordResponse.setLinkResetPassword("http://localhost:63343/inventory-pos-system/users/reset-password/?token=" + token);
 
     return forgotPasswordResponse;
   }
